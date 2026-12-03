@@ -21,7 +21,7 @@ for (const [f, t] of Object.entries(text)) {
 
 const mustHave = [
   'Jonah Butterbaugh', 'Expedia Group', 'JPMorgan Chase', 'USAA', 'Fraud Forensic Replay',
-  'Private repository', 'demo on request', 'CFE', 'one business day',
+  'Gatekeeper', 'Live demo', 'CFE', 'one business day',
   'jonah.m.butterbaugh@gmail.com', 'linkedin.com/in/jonah-butterbaugh-2288033b1', 'github.com/gmrmk',
   'Jonah_Butterbaugh_Resume.pdf', 'aria-hidden="true"', '<main', 'lang="en"',
 ];
