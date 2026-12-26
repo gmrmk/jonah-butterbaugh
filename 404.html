@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Page not found, Jonah Butterbaugh</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f0bf26" />
+    <link rel="icon" type="image/png" href="/jonah-butterbaugh/img/icon.png" />
+    <style>
+      @font-face {
+        font-family: Besley;
+        src: url('/jonah-butterbaugh/fonts/besley.woff2') format('woff2');
+        font-weight: 400 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: only light;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        background: #f0bf26;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        align-items: center;
+        padding: max(24px, 5vmin);
+        color: #17120d;
+        font:
+          460 clamp(17px, 1.05rem + 0.5vw, 24px)/1.42 Besley,
+          Rockwell,
+          Georgia,
+          serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        display: grid;
+        gap: clamp(20px, 5vh, 48px) 7vw;
+        width: 100%;
+        max-width: 1180px;
+        margin: auto;
+      }
+      img {
+        display: block;
+        width: min(64vw, 44vh, 355px);
+        height: auto;
+        justify-self: end;
+      }
+      h1 {
+        font-size: clamp(38px, 10.6vw, 92px);
+        line-height: 1;
+        font-weight: 880;
+        letter-spacing: -0.026em;
+        text-wrap: balance;
+      }
+      p {
+        margin-top: 0.8em;
+        max-width: 32em;
+        text-wrap: pretty;
+      }
+      ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.6em;
+        margin-top: 0.6em;
+      }
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        color: inherit;
+        text-decoration: none;
+        font-weight: 660;
+        background: repeating-linear-gradient(90deg, #cf1019 0 0.4em, #0000 0 0.62em) 0 calc(50% + 0.86em) / 100% 2px no-repeat;
+      }
+      :focus-visible {
+        outline: 3px solid #17120d;
+        outline-offset: 3px;
+        border-radius: 3px;
+        box-shadow: 0 0 0 3px #fff;
+      }
+      @media (min-aspect-ratio: 1/1) {
+        main {
+          grid-template-columns: 1.25fr 1fr;
+          align-items: center;
+        }
+        img {
+          order: 2;
+          width: min(32vw, 78vh, 500px);
+        }
+        h1 {
+          font-size: clamp(34px, 6.4vw, 92px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/jonah-butterbaugh/img/404.webp" width="710" height="790" alt="A brass magnifying glass. Under it sits a blue toy snail." />
+      <div>
+        <h1>I spy nothing here but a snail.</h1>
+        <p>This page does not exist. The address may have a typo.</p>
+        <ul>
+          <li><a href="/jonah-butterbaugh/">Go to the home page</a></li>
+          <li><a href="/jonah-butterbaugh/#work">Work history</a></li>
+          <li><a href="/jonah-butterbaugh/Jonah_Butterbaugh_Resume.pdf">Resume PDF</a></li>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>

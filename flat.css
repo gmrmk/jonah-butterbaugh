@@ -1,0 +1,449 @@
+.first,
+.spot,
+.air {
+  --f: min(0.82px, calc(var(--W) / 880));
+}
+.first .words,
+.spot .words > * {
+  --f: inherit;
+}
+.first .words,
+html:not(.film) .spot .words {
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 26px max(5%, env(safe-area-inset-right)) 30px max(5%, env(safe-area-inset-left));
+}
+.spot .words::before {
+  display: none;
+}
+.spot .words > * {
+  left: 0;
+  max-width: 40em;
+}
+.first p,
+.spot p {
+  font-size: 18px;
+  max-width: 34em;
+}
+.first p {
+  white-space: normal;
+}
+.first .ln {
+  display: inline;
+}
+.first br.nt {
+  display: none;
+}
+.do a,
+.ways a {
+  font-size: min(18px, 9vw, 10vw / var(--letters, 1));
+}
+.do a {
+  padding: 0 0.66em;
+}
+.do .stamp {
+  padding: 0 0.86em;
+}
+.ways,
+.first .ways {
+  column-gap: 1.1em;
+}
+h1 {
+  font-size: min(calc(73 * var(--f)), 12vw / var(--letters, 1));
+}
+h2 {
+  font-size: min(46px, 13vw, 16vw / var(--letters, 1));
+}
+.figure {
+  font-size: min(1.1em, 5.4vw);
+}
+.verse {
+  font-size: min(clamp(15.5px, 1.24vw, 24px), 7.8vw);
+}
+h3 {
+  font-size: min(1.45em, 7.6vw, 10.6vw / var(--letters, 1));
+}
+h3 .nb,
+.large .card p .nb {
+  white-space: normal;
+}
+.card li .nb {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+}
+.part h2 {
+  font-size: min(1.7em, 13vw / var(--letters, 1));
+}
+.part h3 {
+  font-size: min(1.12em, 9.4vw / var(--letters, 1));
+}
+.verse .thing {
+  white-space: normal;
+  text-align: left;
+}
+.mail {
+  display: block;
+}
+#contact .mail a {
+  display: inline;
+  line-height: 1.7;
+  font-size: min(18px, 7.3vw);
+  background-position: 0 calc(50% + 0.72em);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#contact h2,
+.slip h2 {
+  font-size: min(34px, 12.6vw, 12.4vw / var(--letters, 1));
+}
+#made3 .spy {
+  margin-top: 28px;
+  min-height: 0;
+}
+#spy .verse p {
+  font-size: 1em;
+}
+.mail a {
+  overflow-wrap: anywhere;
+}
+.toy {
+  font-size: min(1em, 5vw, 5vw / var(--letters, 1));
+}
+.large .figure {
+  display: block;
+}
+.large .figure :is(.lead, .tail) {
+  display: block;
+  padding: 0;
+}
+.large .figure img {
+  width: min(14.4em, 100%);
+  height: auto;
+  margin: 0.1em 0;
+}
+.large .f1 img,
+.large .f4 img {
+  width: min(8.2em, 80%);
+}
+.large .f5 img {
+  width: min(4.4em, 60%);
+}
+.large :is(p, li, dd, h2, h3) {
+  overflow-wrap: break-word;
+}
+.large .card {
+  padding-left: 24px;
+  padding-right: 20px;
+}
+.large .card li {
+  padding-left: 0.8em;
+}
+.large .card li::before {
+  left: 0;
+}
+.large .card .gaps li {
+  padding-left: calc(0.9em * var(--letters, 1));
+}
+.large .roll {
+  padding-left: 24px;
+  padding-right: 18px;
+}
+.large .slip {
+  padding-left: 24px;
+}
+.large :is(.links, .card, .roll, .slip) a {
+  white-space: normal;
+}
+#contact .words > * {
+  max-width: 40em;
+}
+html:not(.film) .first,
+html:not(.film) .spot,
+html:not(.film) .air {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+html:not(.film) .spot > .pic {
+  height: auto;
+}
+html:not(.film) .pic,
+html:not(.film) .job > .pic,
+html:not(.film) .work > .pic,
+html:not(.film) .after > .pic,
+html:not(.film) .tools > .pic {
+  position: relative;
+  z-index: 0;
+  height: auto;
+  margin-bottom: 0;
+  margin-left: 0;
+}
+html:not(.film) .pic img {
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 86vh;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+html:not(.film) .first,
+html:not(.film) .spot {
+  display: flex;
+  flex-direction: column-reverse;
+}
+html:not(.film) #contact {
+  flex-direction: column;
+}
+html:not(.film) #spy .words {
+  padding-top: 84px;
+}
+.do .case {
+  position: relative;
+  left: auto;
+  top: auto;
+  bottom: auto;
+  width: 6.4em;
+  font-size: min(15px, 7vw);
+  margin: 4px 0;
+}
+.first h1 + p {
+  max-width: 34em;
+}
+html:not(.film) .tools .hang ~ .hang {
+  margin-top: 56px;
+}
+html:not(.film) .job {
+  width: auto;
+  --ml: 0;
+  margin: 0;
+  padding-bottom: 40px;
+}
+html:not(.film) .job .verse {
+  margin-bottom: 4.2em;
+}
+html:not(.film) .hang,
+html:not(.film) .job .spy {
+  width: auto;
+  min-height: 0;
+  margin: 28px max(5%, env(safe-area-inset-right)) 0 max(5%, env(safe-area-inset-left));
+}
+html:not(.film) .banner {
+  padding: 28px max(5%, env(safe-area-inset-right)) 0 max(5%, env(safe-area-inset-left));
+}
+html:not(.film) .tools,
+html:not(.film) :is(#made1, #made2) {
+  padding-bottom: 40px;
+}
+html:not(.film) .hang {
+  max-width: 46em;
+}
+html:not(.film) .after .banner {
+  min-height: 0;
+  padding: 28px max(5%, env(safe-area-inset-right)) 0 max(5%, env(safe-area-inset-left));
+}
+.after .banner .slip {
+  width: auto;
+  max-width: 34em;
+}
+html:not(.film) #made2 .hang + .hang {
+  margin-top: 28px;
+}
+html:not(.film) :is(.air, .spot, .job, .work, .after, .tools)::after {
+  z-index: 1;
+}
+.first .words,
+.spot .words {
+  position: relative !important;
+  left: 0;
+  top: 0;
+  z-index: 2;
+}
+.track {
+  font-size: 1em;
+  margin-top: 0.3em;
+}
+.track li::before {
+  display: none;
+}
+.large .track li {
+  display: block;
+  margin-top: 0.3em;
+  white-space: normal;
+}
+.large .track span {
+  display: block;
+}
+.tip {
+  position: static;
+  display: block;
+  text-align: right;
+  padding-right: 0.9em;
+}
+@media (max-width: 299px) {
+  .card p .nb {
+    white-space: normal;
+  }
+  .track li {
+    display: block;
+    margin-top: 0.3em;
+    white-space: normal;
+  }
+  .track span {
+    display: block;
+  }
+  .tip {
+    display: none;
+  }
+}
+.large #job3 h3 {
+  font-size: min(1.45em, 4.9vw, 8.8vw / var(--letters, 1));
+}
+html {
+  scroll-padding: 14px 0;
+}
+#windup {
+  display: none;
+}
+@media (max-width: 339px) {
+  #windup {
+    display: block;
+  }
+  .slip h2 {
+    font-size: 32px;
+  }
+  .track {
+    font-size: 0.92em;
+  }
+  .track li {
+    gap: 0 0.7em;
+  }
+  .do a {
+    font-size: min(16.5px, 10vw / var(--letters, 1));
+    padding: 0 0.6em;
+  }
+  .do .stamp {
+    padding: 0 0.76em;
+  }
+  .first .ways {
+    column-gap: 0.8em;
+  }
+  .first .ways a {
+    font-size: min(14px, 10vw / var(--letters, 1));
+  }
+}
+html:not(.film) #wonder > .pic img {
+  max-height: none;
+}
+.lies {
+  display: none;
+}
+#job2,
+#job4,
+#made2 {
+  --ml: 0;
+}
+#first {
+  background: #f0bf26;
+}
+#same {
+  background: #74b6ef;
+}
+#ring {
+  background: #2a0c60;
+}
+#customer {
+  background: #f1ece5;
+}
+#work {
+  background: #0f9a60;
+}
+#job2 {
+  background: #ec646c;
+}
+#job3 {
+  background: #048c94;
+}
+#job4 {
+  background: #ecc434;
+}
+#job5 {
+  background: #9474e4;
+}
+#after,
+#tools {
+  background: #1b2a80;
+}
+#spy,
+#contact {
+  background: #f0bf26;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  html:not(.film) .pic img {
+    aspect-ratio: 1;
+    object-position: 50% var(--look, 45%);
+  }
+  #first {
+    --look: 100%;
+  }
+  #wonder {
+    --look: 6%;
+  }
+  html:not(.film) #wonder > .pic img {
+    aspect-ratio: 0.78;
+  }
+  #same {
+    --look: 70%;
+  }
+  #glass-moves {
+    --look: 55%;
+  }
+  #thirteen {
+    --look: 16%;
+  }
+  #ring {
+    --look: 6%;
+  }
+  #customer {
+    --look: 84%;
+  }
+  #work {
+    --look: 60%;
+  }
+  #job4 {
+    --look: 50%;
+  }
+  #after,
+  #made1 {
+    --look: 36%;
+  }
+  #tools {
+    --look: 64%;
+  }
+  #spy,
+  #contact {
+    --look: 0%;
+  }
+  #glass-moves {
+    --look: 40%;
+  }
+  #tower {
+    --look: 34%;
+  }
+  #marble {
+    --look: 78%;
+  }
+  #spyglass {
+    --look: 60%;
+  }
+  #after {
+    --look: 50%;
+  }
+  #tools {
+    --look: 56%;
+  }
+}
