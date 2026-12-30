@@ -1,5 +1,5 @@
 // A film that the reader's thumb moves: forwards, backwards, at any speed, to any moment. The pictures between two frames are made here.
-//   import { film, nextFrame } from './film.js?v=3053f5f2';
+//   import { film, nextFrame } from './film.js?v=b9f871d0';
 //   const f = await film(canvas, 'film/phone-35c973b5/', { max: 3e6, onready });   // null when this browser cannot do it, has no graphics chip or gets no film: keep your still pictures, and take a fresh canvas if you try again
 //   f.at(t)          t = frame number, 57.25 is a quarter of the way to frame 58. Draws the best picture there is now, returns how far off it is (0 = exact)
 //   f.want(t, dir)   where the reader will be next, to load and decode ahead. f.focus(x, y): the point (0..1) that stays in view in a canvas of another shape

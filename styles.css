@@ -1,12 +1,12 @@
 @font-face {
   font-family: Besley;
-  src: url('fonts/besley.woff2?v=3053f5f2') format('woff2');
+  src: url('fonts/besley.woff2?v=b9f871d0') format('woff2');
   font-weight: 400 900;
   font-display: swap;
 }
 @font-face {
   font-family: Besley;
-  src: url('fonts/besley-italic.woff2?v=3053f5f2') format('woff2');
+  src: url('fonts/besley-italic.woff2?v=b9f871d0') format('woff2');
   font-weight: 400 900;
   font-style: italic;
   font-display: swap;
@@ -660,11 +660,11 @@ h2 {
   inset: 0;
   z-index: -1;
   border: 1px solid #0000;
-  border-image: url('img/paper-card.webp?v=3053f5f2') 250 290 300 250 fill / 125px 145px 150px 125px / 18px;
+  border-image: url('img/paper-card.webp?v=b9f871d0') 250 290 300 250 fill / 125px 145px 150px 125px / 18px;
   background: #f9f8f0 content-box;
 }
 .lamp::after {
-  border-image-source: url('img/paper-lamp.webp?v=3053f5f2');
+  border-image-source: url('img/paper-lamp.webp?v=b9f871d0');
   background: #f6deb0 linear-gradient(#fff2d3, #fff0cb 107px, #f6deb0 calc(100% - 132px), #e8d0a2 calc(100% - 72px), #d7bf93) content-box;
 }
 .slip::after,
@@ -675,15 +675,15 @@ h2 {
   border-image: none;
   --c: #f9f7ef;
   background:
-    url('img/paper-strip.webp?v=3053f5f2') 0 0 / 100% 100% no-repeat,
+    url('img/paper-strip.webp?v=b9f871d0') 0 0 / 100% 100% no-repeat,
     linear-gradient(var(--c), var(--c)) 50% / 86% 83% no-repeat;
 }
 .job:nth-of-type(even) .verse::after {
-  background-image: url('img/paper-strip2.webp?v=3053f5f2'), linear-gradient(var(--c), var(--c));
+  background-image: url('img/paper-strip2.webp?v=b9f871d0'), linear-gradient(var(--c), var(--c));
 }
 .slip.lamp::after {
   --c: #fee7bd;
-  background-image: url('img/paper-strip3.webp?v=3053f5f2'), linear-gradient(var(--c), var(--c));
+  background-image: url('img/paper-strip3.webp?v=b9f871d0'), linear-gradient(var(--c), var(--c));
 }
 .hang {
   position: relative;
@@ -1175,7 +1175,7 @@ dd {
     font-size: calc(68 * var(--f));
   }
   .first p {
-    font-size: calc(21.5 * var(--f));
+    font-size: max(13px, calc(21.5 * var(--f)));
     line-height: 1.3;
     max-width: none;
     margin-top: calc(9 * var(--f));
@@ -1198,7 +1198,7 @@ dd {
   .do a {
     min-height: max(44px, calc(60 * var(--f)));
     padding: 0 calc(30 * var(--f));
-    font-size: calc(23 * var(--f));
+    font-size: max(13px, calc(23 * var(--f)));
   }
   .do .stamp {
     padding: 0 calc(34 * var(--f));
@@ -1217,7 +1217,7 @@ dd {
     gap: calc(34 * var(--f));
   }
   .ways a {
-    font-size: calc(21.5 * var(--f));
+    font-size: max(13px, calc(21.5 * var(--f)));
     min-height: max(44px, calc(54 * var(--f)));
   }
   .first .ways a {
@@ -1302,7 +1302,7 @@ dd {
     font-size: calc(72 * var(--f));
   }
   .spot p {
-    font-size: calc(24 * var(--f));
+    font-size: max(13px, calc(24 * var(--f)));
     margin-top: calc(16 * var(--f));
     line-height: 1.42;
   }
@@ -1430,6 +1430,45 @@ dd {
   #contact .do {
     max-width: none;
     width: fit-content;
+  }
+}
+
+#why {
+  position: absolute;
+  z-index: 9;
+  top: 14px;
+  right: 16px;
+  max-width: min(430px, calc(100% - 32px));
+  padding: 9px 12px 10px 18px;
+  font-size: 15px;
+  line-height: 1.35;
+  background: #fffdf6;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 6px 100%);
+}
+#why button {
+  display: inline-block;
+  min-height: 44px;
+  margin: -8px 0 -10px;
+  padding: 0 6px;
+  font: inherit;
+  font-weight: 720;
+  color: var(--red);
+  background: var(--stitch) 0 calc(50% + 0.86em) / 100% 2px no-repeat;
+  border: 0;
+  cursor: pointer;
+}
+@media (max-aspect-ratio: 1/1) {
+  #why {
+    top: calc(100svh - 128px);
+    right: 8px;
+    padding: 9px 8px 10px;
+  }
+  #why:has(button) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
@@ -1779,7 +1818,7 @@ dd {
   width: 7.1em;
   aspect-ratio: 540 / 400;
   pointer-events: auto;
-  background: url('img/file.webp?v=3053f5f2') 0 0 / 200% 100% no-repeat;
+  background: url('img/file.webp?v=b9f871d0') 0 0 / 200% 100% no-repeat;
   filter: drop-shadow(6px 10px 5px rgba(30, 14, 56, 0.38));
   transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
   -webkit-user-select: none;
@@ -1862,7 +1901,7 @@ dd {
   position: absolute;
   inset: -34px -36px;
   border: 1px solid #0000;
-  border-image: url('img/paper-file.webp?v=3053f5f2') 250 290 300 250 fill / 125px 145px 150px 125px round;
+  border-image: url('img/paper-file.webp?v=b9f871d0') 250 290 300 250 fill / 125px 145px 150px 125px round;
   pointer-events: none;
 }
 
@@ -1986,7 +2025,7 @@ dd {
   height: 58px;
   margin: 2px;
   border-radius: 50%;
-  background: url('img/clues.webp?v=3053f5f2') calc(var(--x) * 100% / 7) calc(var(--y) * 100% / 6) / 800% 700%;
+  background: url('img/clues.webp?v=b9f871d0') calc(var(--x) * 100% / 7) calc(var(--y) * 100% / 6) / 800% 700%;
   box-shadow:
     0 0 0 2.5px #c99a45,
     0 0 0 3.5px #6d4a14,
@@ -2015,7 +2054,7 @@ dd {
   right: -3px;
   top: -13px;
   border-radius: 0;
-  background: url('img/toy-pushpin.webp?v=3053f5f2') 50% 50% / 100% no-repeat;
+  background: url('img/toy-pushpin.webp?v=b9f871d0') 50% 50% / 100% no-repeat;
   box-shadow: none;
 }
 .found.right .pin {
@@ -2851,7 +2890,7 @@ html:not(.film) :is(.air, .spot, .job, .work, .after, .tools)::after {
   top: -20px;
   height: 85px;
   z-index: -1;
-  background: url(img/torn.webp?v=3053f5f2) 0 0 / 800px 85px repeat-x;
+  background: url(img/torn.webp?v=b9f871d0) 0 0 / 800px 85px repeat-x;
   pointer-events: none;
 }
 html:not(.film) :is(#same, #ring, #job2, #job4, #made2)::after {
@@ -3417,7 +3456,7 @@ html:not(.film) .job > .pic {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('img/key.webp?v=3053f5f2') calc(var(--x, 0) * 20%) calc(var(--y, 0) * 100% / 3) / 600% 400% no-repeat;
+  background: url('img/key.webp?v=b9f871d0') calc(var(--x, 0) * 20%) calc(var(--y, 0) * 100% / 3) / 600% 400% no-repeat;
 }
 .windup.out {
   transform: none;

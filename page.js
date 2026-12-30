@@ -1,5 +1,5 @@
 // The page: the reader's thumb moves the film, words stand where the film has quiet paper, and a looking glass finds what the verses name.
-import { film, nextFrame as requestAnimationFrame } from './film.js?v=3053f5f2';
+import { film, nextFrame as requestAnimationFrame } from './film.js?v=b9f871d0';
 // a picture that got lost in a dead spot is asked for again. Until it is there its place stays empty, without the torn frame of the browser
 addEventListener(
   'error',
@@ -42,16 +42,21 @@ const root = document.documentElement,
   says = $('#says'),
   LAST = 673,
   END = 700,
-  { films: FILM, light: LIGHT = [], flat: FLAT, tempo: TEMPO } = JSON.parse($('#about').textContent),
+  { films: FILM, light: LIGHT = [], flat: FLAT, small: SMALL, tempo: TEMPO } = JSON.parse($('#about').textContent),
   wideQ = matchMedia('(min-aspect-ratio: 1/1)'),
   stillQ = matchMedia('(prefers-reduced-motion: reduce)'),
-  flatQ = matchMedia(FLAT);
+  flatQ = matchMedia(FLAT),
+  smallQ = matchMedia(SMALL);
+let asked = false;
+try {
+  asked = !!localStorage.jbFilm;
+} catch {}
 const paper = matchMedia('print'),
-  mode = () => [wideQ, stillQ, flatQ].map((q) => q.matches).join();
+  mode = () => [wideQ, stillQ, smallQ].map((q) => q.matches).join();
 let forced = false,
   roomy = false,
   sort = mode();
-const flat = () => forced || flatQ.matches; // flat: words on plain paper, pictures between them (flat.css)
+const flat = () => forced || (root.classList.contains('film') ? smallQ : flatQ).matches; // flat: words on plain paper, pictures between them (flat.css)
 const idle = (f) => (self.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300)),
   shape = () => (wideQ.matches ? 'notebook' : 'phone');
 let canvas = $('#film');
@@ -761,7 +766,7 @@ function source(px, py) {
   return i ? { el: i, ...pane(i) } : null;
 }
 const getGlass = () =>
-  (making ||= import('./glass.js?v=3053f5f2')
+  (making ||= import('./glass.js?v=b9f871d0')
     .then((m) =>
       m.lookingGlass({
         source,
@@ -782,7 +787,7 @@ const getGlass = () =>
 const lists = {},
   getData = () => {
     const s = shape();
-    return (lists[s] ||= fetch(`things-${s}.json?v=3053f5f2`)
+    return (lists[s] ||= fetch(`things-${s}.json?v=b9f871d0`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .catch(() => {
         delete lists[s];
@@ -983,7 +988,7 @@ addEventListener('clip', ({ detail: { n, by } }) => jot('clip', { n, by: by === 
 // what the looking glass finds is a clue about Jonah: the tag that says it, and the case file it goes into (clues.js)
 let clues = null;
 const getClues = (n = 0) =>
-  import('./clues.js?v=3053f5f2' + (n ? '?' + n : '')).then(
+  import('./clues.js?v=b9f871d0' + (n ? '?' + n : '')).then(
     (m) => {
       clues = m.caseFile({
         glass: () => glass,
@@ -1045,7 +1050,7 @@ for (const n of ['card', 'lamp', 'strip', 'strip2', 'strip3']) {
       lost = true;
       if (k < 40) setTimeout(ask, Math.min(15000, 1500 * k), k + 1);
     };
-    i.src = `img/paper-${n}.webp?v=3053f5f2`;
+    i.src = `img/paper-${n}.webp?v=b9f871d0`;
     if (!i.complete && performance.getEntriesByName(i.src).length) lost = true;
   };
   ask(1);
@@ -1303,7 +1308,7 @@ for (const l of $$('.lies')) {
   let got = null,
     tries = 0;
   const get = () =>
-    (got ||= import('./clip.js?v=3053f5f2' + (tries ? '?' + tries : '')).catch(() => {
+    (got ||= import('./clip.js?v=b9f871d0' + (tries ? '?' + tries : '')).catch(() => {
       got = null;
       tries++;
     }));
@@ -1339,7 +1344,7 @@ const getBrush = () =>
       brush = null;
       no();
     };
-    i.src = 'img/silk.webp?v=3053f5f2';
+    i.src = 'img/silk.webp?v=b9f871d0';
   }));
 async function draw(host, P, [left, top, w, h], { thick = 3.1, ms, shade = 1, quick = stillQ.matches, cls = 'thread' } = {}) {
   // P: points of the way in css pixels of a canvas that lies at left, top in the host
@@ -1477,7 +1482,7 @@ async function reward(v) {
     put = (x, y, a, s = 1) => {
       bee.style.transform = `translate(${x - 42}px, ${y - 42}px) rotate(${a}deg) scale(${s})`;
     };
-  bee.src = 'img/toy-bee.webp?v=3053f5f2';
+  bee.src = 'img/toy-bee.webp?v=b9f871d0';
   bee.alt = '';
   bee.className = 'bee';
   put(-300, h + 400, 0);
@@ -1518,14 +1523,14 @@ async function gravity() {
   says.textContent = 'Found everything. For a moment the toys fall down, then they float again.';
   if (stillQ.matches) return;
   const names = [
-      'img/toy-button.webp?v=3053f5f2',
-      'img/toy-ladybird.webp?v=3053f5f2',
-      'img/toy-daisy.webp?v=3053f5f2',
-      'img/toy-snail.webp?v=3053f5f2',
-      'img/toy-pushpin.webp?v=3053f5f2',
-      'img/toy-button.webp?v=3053f5f2',
-      'img/toy-bee.webp?v=3053f5f2',
-      'img/toy-paper-clip.webp?v=3053f5f2',
+      'img/toy-button.webp?v=b9f871d0',
+      'img/toy-ladybird.webp?v=b9f871d0',
+      'img/toy-daisy.webp?v=b9f871d0',
+      'img/toy-snail.webp?v=b9f871d0',
+      'img/toy-pushpin.webp?v=b9f871d0',
+      'img/toy-button.webp?v=b9f871d0',
+      'img/toy-bee.webp?v=b9f871d0',
+      'img/toy-paper-clip.webp?v=b9f871d0',
     ],
     box = document.createElement('div');
   box.className = 'rain';
@@ -1754,7 +1759,7 @@ const listen = () => {
   if (!F) music?.at(goal());
 };
 const getKey = (n = 0) =>
-  import('./key.js?v=3053f5f2' + (n ? '?' + n : '')).catch((e) =>
+  import('./key.js?v=b9f871d0' + (n ? '?' + n : '')).catch((e) =>
     n < 20 ? sleep(Math.min(30000, 3000 * 1.8 ** n)).then(() => getKey(n + 1)) : Promise.reject(e),
   ); // one lost request must not cost the key for the whole visit. Safari remembers a file that did not come, so every new try has an address of its own
 idle(() =>
@@ -1849,6 +1854,61 @@ async function dissolve(f, now, id) {
     resting = setTimeout(company, 700);
   }
 }
+// Still pictures instead of the film: the page says why. Where it is only a wish of the computer (less motion, less data), or the film did not start, one press plays it, and another one brings the still pictures back
+const unwished = () => !asked && (stillQ.matches || !!navigator.connection?.saveData);
+let note = null;
+function why(film) {
+  const less = stillQ.matches ? 'Your device asks for less motion' : navigator.connection?.saveData ? 'Your device is saving data' : '',
+    [says_, does] = film
+      ? asked && less
+        ? ['', 'Show still pictures']
+        : []
+      : !self.VideoDecoder || !self.WebGL2RenderingContext
+        ? ['This browser can’t play the film, so these are still pictures.', '']
+        : forced || smallQ.matches || !FILM[shape()]
+          ? []
+          : unwished()
+            ? [less + ', so these are still pictures.', 'Play the film']
+            : stuck
+              ? ['The film didn’t start, so these are still pictures.', 'Try again']
+              : [];
+  if (!says_ && !does) {
+    note?.remove();
+    note = null;
+    return;
+  }
+  const key = says_ + does;
+  if (note?.dataset.key === key) return;
+  note ||= document.createElement('p');
+  note.id = 'why';
+  note.dataset.key = key;
+  note.textContent = '';
+  if (says_) {
+    const t = document.createElement('span');
+    t.textContent = says_ + ' ';
+    note.append(t);
+  }
+  if (does) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = does;
+    b.onclick = () => {
+      asked = !film;
+      try {
+        if (asked) localStorage.jbFilm = 1;
+        else delete localStorage.jbFilm;
+      } catch {}
+      stuck = false;
+      tries = 0;
+      scrollTo({ top: 0, behavior: 'instant' });
+      leave();
+      begin(false);
+      says.textContent = asked ? 'The film is on. Scroll to play it.' : 'Still pictures.';
+    };
+    note.append(b);
+  }
+  if (!note.isConnected) $('main').prepend(note);
+}
 let tries = 0;
 const retry = () => {
   if (!stuck || forced) return;
@@ -1860,9 +1920,7 @@ async function begin(first, later) {
   const id = ++turn,
     wish =
       !!FILM[shape()] &&
-      (first
-        ? can
-        : !stuck && !stillQ.matches && !flat() && self.VideoDecoder && self.WebGL2RenderingContext && !navigator.connection?.saveData);
+      (first ? can : !stuck && !unwished() && !forced && !smallQ.matches && self.VideoDecoder && self.WebGL2RenderingContext);
   if (used) {
     F?.close(true);
     F = null;
@@ -1874,6 +1932,12 @@ async function begin(first, later) {
   const now = (film) => {
     root.classList.toggle('film', film);
     root.classList.toggle('calm', !film);
+    if (!forced)
+      $('#flat').media = (film ? SMALL : FLAT)
+        .split(', ')
+        .map((q) => 'screen and ' + q)
+        .join(', ');
+    why(film);
     if (!film) {
       root.classList.remove('bare');
       if (shade) {
@@ -1940,6 +2004,7 @@ async function begin(first, later) {
     f = await coming;
     if (!f && id === turn) {
       stuck = true;
+      why(false);
       if (performance.now() - t0 > 7000 && tries++ < 3) setTimeout(retry, 20000);
     }
     first = false;
@@ -2073,7 +2138,10 @@ function start() {
       begin(false, scrollY > 8);
     });
   };
-  for (const q of [wideQ, stillQ, flatQ]) q.addEventListener('change', turned); // a phone that is turned changes two of them at once: one new beginning, still before the picture is painted
+  for (const q of [wideQ, stillQ, smallQ]) q.addEventListener('change', turned);
+  flatQ.addEventListener('change', () => {
+    if (!filmed()) refit();
+  }); // a phone that is turned changes two of them at once: one new beginning, still before the picture is painted
   let had = null;
   addEventListener(
     'keydown',
