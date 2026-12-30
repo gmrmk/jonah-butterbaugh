@@ -2,7 +2,7 @@
 //   const glass = await lookingGlass({ source, onland })      null: this browser cannot.  source(x, y) = what lies under this point of the window: { el, x, y, w, h }
 //   glass.fly(x, y, { from, near })   comes in a curve and settles with its lens over the point (css pixels of the window)
 //   glass.away()                      flies off          glass.x, glass.y, glass.R, glass.out          glass.hold / glass.drop: carried by hand
-const { nextFrame: requestAnimationFrame } = await import(self.__player || './film.js?v=c632653b');
+const { nextFrame: requestAnimationFrame } = await import(self.__player || './film.js?v=3053f5f2');
 const CW = 720,
   CH = 780,
   CX = 225,
@@ -42,7 +42,7 @@ void main() {
 export async function lookingGlass({ source, onland = () => {}, onlost = () => {}, calm = false } = {}) {
   let blob;
   try {
-    const r = await fetch('img/glass.webp?v=c632653b');
+    const r = await fetch('img/glass.webp?v=3053f5f2');
     if (!r.ok) return null;
     blob = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'premultiply' });
   } catch {
@@ -52,7 +52,7 @@ export async function lookingGlass({ source, onland = () => {}, onlost = () => {
   box.id = 'glass';
   box.setAttribute('aria-hidden', 'true');
   box.innerHTML =
-    '<img class="fall" src="img/glass-shadow.webp?v=c632653b" alt=""><canvas></canvas><i class="grip lens"></i><i class="grip stick"></i>';
+    '<img class="fall" src="img/glass-shadow.webp?v=3053f5f2" alt=""><canvas></canvas><i class="grip lens"></i><i class="grip stick"></i>';
   const cv = box.querySelector('canvas'),
     fall = box.querySelector('.fall'),
     gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });

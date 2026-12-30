@@ -1,5 +1,5 @@
 // The page: the reader's thumb moves the film, words stand where the film has quiet paper, and a looking glass finds what the verses name.
-import { film, nextFrame as requestAnimationFrame } from './film.js?v=c632653b';
+import { film, nextFrame as requestAnimationFrame } from './film.js?v=3053f5f2';
 // a picture that got lost in a dead spot is asked for again. Until it is there its place stays empty, without the torn frame of the browser
 addEventListener(
   'error',
@@ -94,14 +94,40 @@ function geometry() {
       spare = Math.max(0, pw * g - W);
     i.style.left =
       wide && !flat() && spare
-        ? -Math.min(spare, at > 670 ? Math.min(G.last, 1440 * g + 10 - W) : spare * (at === 122 ? 0.4 : between(SIDES, at))) + 'px'
+        ? -Math.min(
+            spare,
+            at > 670 ? Math.min(G.last, 1440 * g + 10 - W) : spare * (i.closest('#wonder') ? 0 : at === 122 ? 0.4 : between(SIDES, at)),
+          ) + 'px'
         : '';
   } // the stills look at the same side as the film
   aim();
 }
 const SIDES = [
   [0, 0],
-  [336, 0],
+  [30, 0],
+  [50, 0.5],
+  [100, 0.5],
+  [112, 0],
+  [138, 0],
+  [146, 0.9],
+  [158, 0.9],
+  [165, 0.5],
+  [181, 0.5],
+  [186, 0.75],
+  [196, 0.65],
+  [206, 0.65],
+  [212, 0],
+  [243, 0],
+  [250, 0.6],
+  [256, 0.5],
+  [286, 0.5],
+  [294, 0.7],
+  [302.5, 0.65],
+  [307.5, 0.1],
+  [316, 0.15],
+  [320, 0.5],
+  [330, 0.5],
+  [338, 0],
   [346, 1],
   [360, 1],
   [372, 0],
@@ -111,18 +137,18 @@ const SIDES = [
   [432, 0],
   [450, 0],
   [462, 1],
-  [482, 1],
-  [498, 0],
-  [516, 0],
-  [524, 1],
+  [470, 1],
+  [474.5, 0.4],
+  [521, 0.4],
+  [526, 1],
   [532, 1],
   [542, 0],
   [550, 0],
   [562, 1],
   [596, 1],
   [606, 0.5],
-  [626, 0.3],
-  [646, 0],
+  [642, 0.5],
+  [650, 0],
 ]; // notebook windows that are too narrow for the whole picture: look at the side where the toys are
 const between = (list, x) => {
   let i = 1;
@@ -485,6 +511,7 @@ function step(now) {
     joins = 0;
     root.classList.add('on');
   }
+  tie();
   if (off < 2) words(x);
   music?.at(x);
   if (rest && !off && !hover && !sway && quiet > 800) {
@@ -492,6 +519,24 @@ function step(now) {
     then = 0;
   } else requestAnimationFrame(step);
 }
+// the words of the first screen rise three times as fast as the camera: from the full stop to the upper end of the thread in the pictures 0 to 8.6 (measured there) the page draws the thread itself
+const stop = $('.first .stop'),
+  SVG = 'http://www.w3.org/2000/svg',
+  yarn = stop.appendChild(document.createElementNS(SVG, 'svg')).appendChild(document.createElementNS(SVG, 'path'));
+yarn.parentNode.setAttribute('aria-hidden', 'true');
+const tie = () => {
+  let d = '';
+  const s = G.wide || x > 14 ? 99 : page(F.state.shown);
+  if (s >= 0 && s < 8.6) {
+    const r = stop.getBoundingClientRect(),
+      e = 8 * G.f,
+      X = G.ox + (0.9667 + 0.00063 * Math.max(0, s - 1) ** 2) * G.pw * G.f - (r.left + r.right) / 2,
+      Y = G.oy + (0.1756 - 0.0113 * s - 0.00015 * s * s) * G.ph * G.f - r.top - 0.691 * r.height,
+      l = Y / 3;
+    if (Y > 3) d = `M0 0C0 ${l} ${X + 0.19 * l} ${Y - l} ${X - 0.19 * e} ${Y + e}`;
+  }
+  if (yarn.getAttribute('d') !== d) yarn.setAttribute('d', d);
+};
 const wake = () => {
     if (F && !running && !busy) {
       running = true;
@@ -716,7 +761,7 @@ function source(px, py) {
   return i ? { el: i, ...pane(i) } : null;
 }
 const getGlass = () =>
-  (making ||= import('./glass.js?v=c632653b')
+  (making ||= import('./glass.js?v=3053f5f2')
     .then((m) =>
       m.lookingGlass({
         source,
@@ -737,7 +782,7 @@ const getGlass = () =>
 const lists = {},
   getData = () => {
     const s = shape();
-    return (lists[s] ||= fetch(`things-${s}.json?v=c632653b`)
+    return (lists[s] ||= fetch(`things-${s}.json?v=3053f5f2`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .catch(() => {
         delete lists[s];
@@ -938,7 +983,7 @@ addEventListener('clip', ({ detail: { n, by } }) => jot('clip', { n, by: by === 
 // what the looking glass finds is a clue about Jonah: the tag that says it, and the case file it goes into (clues.js)
 let clues = null;
 const getClues = (n = 0) =>
-  import('./clues.js?v=c632653b' + (n ? '?' + n : '')).then(
+  import('./clues.js?v=3053f5f2' + (n ? '?' + n : '')).then(
     (m) => {
       clues = m.caseFile({
         glass: () => glass,
@@ -1000,7 +1045,7 @@ for (const n of ['card', 'lamp', 'strip', 'strip2', 'strip3']) {
       lost = true;
       if (k < 40) setTimeout(ask, Math.min(15000, 1500 * k), k + 1);
     };
-    i.src = `img/paper-${n}.webp?v=c632653b`;
+    i.src = `img/paper-${n}.webp?v=3053f5f2`;
     if (!i.complete && performance.getEntriesByName(i.src).length) lost = true;
   };
   ask(1);
@@ -1023,7 +1068,26 @@ async function closer(cx, cy) {
   await sleep(2600);
   if (hunt === me && g.out && !g.held) leave();
 }
+let tapped = { t: -1e4 };
+addEventListener(
+  'click',
+  (e) => {
+    if (!e.detail || e.timeStamp - tapped.t > 450 || Math.hypot(e.clientX - tapped.x, e.clientY - tapped.y) > 24) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    tapped.t = e.timeStamp;
+    find(tapped.b);
+  },
+  true,
+); // two quick taps on a word are one, also where the page has moved a little under the finger meanwhile
 let dropped = -1e4;
+addEventListener(
+  'close',
+  () => {
+    dropped = performance.now() + 150;
+  },
+  true,
+); // a paper was closed: the second of two quick taps is none on the page behind it
 const leave = () => {
   hunt = null;
   clues?.drop();
@@ -1052,7 +1116,10 @@ addEventListener('click', (e) => {
         }
       }
   }
-  if (b) return find(b);
+  if (b) {
+    tapped = { b, t: e.timeStamp, x: e.clientX, y: e.clientY };
+    return find(b);
+  }
   if (e.target.closest?.('.grip, .lies')) return;
   if (e.target.closest?.('a, button, .card, .slip, .roll, .verse')) return leave();
   getData().then(() => {
@@ -1092,7 +1159,9 @@ function under(cx, cy, part, least) {
   // which thing of a riddle lies here?
   let h = null,
     m = 1;
+  const still = F ? null : source(cx, cy)?.el;
   for (const [n, d] of Object.entries(data)) {
+    if (!F && stillFor(n) !== still) continue;
     if (F && Math.abs(d.pic - Math.min(x, LAST)) > (d.pic > 660 ? 28 : 16)) continue;
     const p = where(n);
     if (!p) continue;
@@ -1234,7 +1303,7 @@ for (const l of $$('.lies')) {
   let got = null,
     tries = 0;
   const get = () =>
-    (got ||= import('./clip.js?v=c632653b' + (tries ? '?' + tries : '')).catch(() => {
+    (got ||= import('./clip.js?v=3053f5f2' + (tries ? '?' + tries : '')).catch(() => {
       got = null;
       tries++;
     }));
@@ -1270,7 +1339,7 @@ const getBrush = () =>
       brush = null;
       no();
     };
-    i.src = 'img/silk.webp?v=c632653b';
+    i.src = 'img/silk.webp?v=3053f5f2';
   }));
 async function draw(host, P, [left, top, w, h], { thick = 3.1, ms, shade = 1, quick = stillQ.matches, cls = 'thread' } = {}) {
   // P: points of the way in css pixels of a canvas that lies at left, top in the host
@@ -1408,7 +1477,7 @@ async function reward(v) {
     put = (x, y, a, s = 1) => {
       bee.style.transform = `translate(${x - 42}px, ${y - 42}px) rotate(${a}deg) scale(${s})`;
     };
-  bee.src = 'img/toy-bee.webp?v=c632653b';
+  bee.src = 'img/toy-bee.webp?v=3053f5f2';
   bee.alt = '';
   bee.className = 'bee';
   put(-300, h + 400, 0);
@@ -1449,14 +1518,14 @@ async function gravity() {
   says.textContent = 'Found everything. For a moment the toys fall down, then they float again.';
   if (stillQ.matches) return;
   const names = [
-      'img/toy-button.webp?v=c632653b',
-      'img/toy-ladybird.webp?v=c632653b',
-      'img/toy-daisy.webp?v=c632653b',
-      'img/toy-snail.webp?v=c632653b',
-      'img/toy-pushpin.webp?v=c632653b',
-      'img/toy-button.webp?v=c632653b',
-      'img/toy-bee.webp?v=c632653b',
-      'img/toy-paper-clip.webp?v=c632653b',
+      'img/toy-button.webp?v=3053f5f2',
+      'img/toy-ladybird.webp?v=3053f5f2',
+      'img/toy-daisy.webp?v=3053f5f2',
+      'img/toy-snail.webp?v=3053f5f2',
+      'img/toy-pushpin.webp?v=3053f5f2',
+      'img/toy-button.webp?v=3053f5f2',
+      'img/toy-bee.webp?v=3053f5f2',
+      'img/toy-paper-clip.webp?v=3053f5f2',
     ],
     box = document.createElement('div');
   box.className = 'rain';
@@ -1685,7 +1754,7 @@ const listen = () => {
   if (!F) music?.at(goal());
 };
 const getKey = (n = 0) =>
-  import('./key.js?v=c632653b' + (n ? '?' + n : '')).catch((e) =>
+  import('./key.js?v=3053f5f2' + (n ? '?' + n : '')).catch((e) =>
     n < 20 ? sleep(Math.min(30000, 3000 * 1.8 ** n)).then(() => getKey(n + 1)) : Promise.reject(e),
   ); // one lost request must not cost the key for the whole visit. Safari remembers a file that did not come, so every new try has an address of its own
 idle(() =>

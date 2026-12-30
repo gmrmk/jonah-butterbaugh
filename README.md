@@ -3,9 +3,9 @@
 - The page: https://gmrmk.github.io/jonah-butterbaugh/
 - On paper: [Resume PDF](Jonah_Butterbaugh_Resume.pdf)
 
-The page is a case for a recruiter to investigate, told in one ray-traced film of floating toys. On a phone the thumb moves it, forwards and backwards. The key at the edge turns the sound on and off. A looking glass finds what the picture riddles name, and every find puts a clue into a case file.
+The page is a case for a recruiter to investigate, told in one ray-traced film of floating toys. The thumb, the wheel or the arrow keys move it, forwards and backwards. The key at the edge turns the sound on and off. A looking glass finds what the picture riddles name, and every find puts a clue into a case file.
 
-Wide windows show still pictures of the film for now. Browsers that cannot play it, and readers who ask for less motion, get them too. The whole resume reads without scripts. The film, the riddles, the sound and the case file need them.
+Browsers that cannot play the film, and readers who ask for less motion, get still pictures. The whole resume reads without scripts. The film, the riddles, the sound and the case file need them.
 
 ## Look at it on your computer
 
