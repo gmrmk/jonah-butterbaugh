@@ -1,5 +1,5 @@
 // The page: the reader's thumb moves the film, words stand where the film has quiet paper, and a looking glass finds what the verses name.
-import { film, nextFrame as requestAnimationFrame } from './film.js?v=4135f6e4';
+import { film, nextFrame as requestAnimationFrame } from './film.js?v=fe2c03d8';
 // a picture that got lost in a dead spot is asked for again. Until it is there its place stays empty, without the torn frame of the browser
 addEventListener(
   'error',
@@ -111,7 +111,12 @@ const SIDES = [
   [0, 0],
   [30, 0],
   [50, 0.5],
-  [100, 0.5],
+  [62, 0.5],
+  [70, 0.08],
+  [73, 0.08],
+  [88, 0.94],
+  [92, 0.94],
+  [102, 0.5],
   [112, 0],
   [138, 0],
   [146, 0.9],
@@ -152,9 +157,11 @@ const SIDES = [
   [562, 1],
   [596, 1],
   [606, 0.5],
-  [642, 0.5],
-  [650, 0],
-]; // notebook windows that are too narrow for the whole picture: look at the side where the toys are
+  [630, 0.5],
+  [640, 0.88],
+  [649.5, 0.88],
+  [658, 0],
+]; // notebook windows that are too narrow for the whole picture: look at the side where the toys are, read HACKED CUSTOMER from its first to its last letter, and see all of JONAH before the last words need the room
 const between = (list, x) => {
   let i = 1;
   while (i < list.length - 1 && list[i][0] < x) i++;
@@ -183,6 +190,8 @@ function aim(x = eye()) {
     G.fx = between(SIDES, x);
     if (G.last && spareX > 1) G.fx = Math.min(1, G.fx + (G.last / spareX) * soft(clamp((x - 676) / 12, 0, 1)));
     G.fy = 0.5 - 0.5 * soft(clamp((x - 566) / 10, 0, 1)) * soft(clamp((600 - x) / 10, 0, 1));
+    if (spareY > 1)
+      G.fy = mix(G.fy, Math.min(G.fy, (0.08 * G.ph * G.f) / spareY), soft(clamp((x - 60) / 7, 0, 1)) * soft(clamp((99 - x) / 7, 0, 1)));
   } else {
     G.fx = mix(1, 0.5, soft(clamp(x / 40, 0, 1)));
     let up = Math.max(0, 0.82 * G.ph * G.f - G.H) * soft(clamp((x - 330) / 14, 0, 1)) * soft(clamp((496 - x) / 14, 0, 1));
@@ -774,7 +783,7 @@ function source(px, py) {
   return i ? { el: i, ...pane(i) } : null;
 }
 const getGlass = () =>
-  (making ||= import('./glass.js?v=4135f6e4')
+  (making ||= import('./glass.js?v=fe2c03d8')
     .then((m) =>
       m.lookingGlass({
         source,
@@ -795,7 +804,7 @@ const getGlass = () =>
 const lists = {},
   getData = () => {
     const s = shape();
-    return (lists[s] ||= fetch(`things-${s}.json?v=4135f6e4`)
+    return (lists[s] ||= fetch(`things-${s}.json?v=fe2c03d8`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .catch(() => {
         delete lists[s];
@@ -996,7 +1005,7 @@ addEventListener('clip', ({ detail: { n, by } }) => jot('clip', { n, by: by === 
 // what the looking glass finds is a clue about Jonah: the tag that says it, and the case file it goes into (clues.js)
 let clues = null;
 const getClues = (n = 0) =>
-  import('./clues.js?v=4135f6e4' + (n ? '?' + n : '')).then(
+  import('./clues.js?v=fe2c03d8' + (n ? '?' + n : '')).then(
     (m) => {
       clues = m.caseFile({
         glass: () => glass,
@@ -1058,7 +1067,7 @@ for (const n of ['card', 'lamp', 'strip', 'strip2', 'strip3']) {
       lost = true;
       if (k < 40) setTimeout(ask, Math.min(15000, 1500 * k), k + 1);
     };
-    i.src = `img/paper-${n}.webp?v=4135f6e4`;
+    i.src = `img/paper-${n}.webp?v=fe2c03d8`;
     if (!i.complete && performance.getEntriesByName(i.src).length) lost = true;
   };
   ask(1);
@@ -1316,7 +1325,7 @@ for (const l of $$('.lies')) {
   let got = null,
     tries = 0;
   const get = () =>
-    (got ||= import('./clip.js?v=4135f6e4' + (tries ? '?' + tries : '')).catch(() => {
+    (got ||= import('./clip.js?v=fe2c03d8' + (tries ? '?' + tries : '')).catch(() => {
       got = null;
       tries++;
     }));
@@ -1352,7 +1361,7 @@ const getBrush = () =>
       brush = null;
       no();
     };
-    i.src = 'img/silk.webp?v=4135f6e4';
+    i.src = 'img/silk.webp?v=fe2c03d8';
   }));
 async function draw(host, P, [left, top, w, h], { thick = 3.1, ms, shade = 1, quick = stillQ.matches, cls = 'thread' } = {}) {
   // P: points of the way in css pixels of a canvas that lies at left, top in the host
@@ -1490,7 +1499,7 @@ async function reward(v) {
     put = (x, y, a, s = 1) => {
       bee.style.transform = `translate(${x - 42}px, ${y - 42}px) rotate(${a}deg) scale(${s})`;
     };
-  bee.src = 'img/toy-bee.webp?v=4135f6e4';
+  bee.src = 'img/toy-bee.webp?v=fe2c03d8';
   bee.alt = '';
   bee.className = 'bee';
   put(-300, h + 400, 0);
@@ -1531,14 +1540,14 @@ async function gravity() {
   says.textContent = 'Found everything. For a moment the toys fall down, then they float again.';
   if (stillQ.matches) return;
   const names = [
-      'img/toy-button.webp?v=4135f6e4',
-      'img/toy-ladybird.webp?v=4135f6e4',
-      'img/toy-daisy.webp?v=4135f6e4',
-      'img/toy-snail.webp?v=4135f6e4',
-      'img/toy-pushpin.webp?v=4135f6e4',
-      'img/toy-button.webp?v=4135f6e4',
-      'img/toy-bee.webp?v=4135f6e4',
-      'img/toy-paper-clip.webp?v=4135f6e4',
+      'img/toy-button.webp?v=fe2c03d8',
+      'img/toy-ladybird.webp?v=fe2c03d8',
+      'img/toy-daisy.webp?v=fe2c03d8',
+      'img/toy-snail.webp?v=fe2c03d8',
+      'img/toy-pushpin.webp?v=fe2c03d8',
+      'img/toy-button.webp?v=fe2c03d8',
+      'img/toy-bee.webp?v=fe2c03d8',
+      'img/toy-paper-clip.webp?v=fe2c03d8',
     ],
     box = document.createElement('div');
   box.className = 'rain';
@@ -1767,7 +1776,7 @@ const listen = () => {
   if (!F) music?.at(goal());
 };
 const getKey = (n = 0) =>
-  import('./key.js?v=4135f6e4' + (n ? '?' + n : '')).catch((e) =>
+  import('./key.js?v=fe2c03d8' + (n ? '?' + n : '')).catch((e) =>
     n < 20 ? sleep(Math.min(30000, 3000 * 1.8 ** n)).then(() => getKey(n + 1)) : Promise.reject(e),
   ); // one lost request must not cost the key for the whole visit. Safari remembers a file that did not come, so every new try has an address of its own
 idle(() =>
@@ -1929,7 +1938,7 @@ async function stand(c, kind, ahead) {
   const o = c.cloneNode();
   c.after(o);
   c.style.visibility = 'hidden';
-  const s = await import('./slides.js?v=4135f6e4')
+  const s = await import('./slides.js?v=fe2c03d8')
     .then((m) => m.slides(o, FILM[kind], { ahead, page: goal() }))
     .catch((e) => {
       console.warn('slides:', e);

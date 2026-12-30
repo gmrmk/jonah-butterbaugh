@@ -4,7 +4,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export async function slides(canvas, root, { ahead = 6, page = 0, max = 3e6 } = {}) {
   const meta = await fetch(root + 'film.json').then(r => r.ok ? r.json() : null), c = canvas.getContext('2d', { alpha: false }); if (!c || !meta?.slides) return null;
-  const all = [...meta.rest.map(k => [k, `still-${String(k).padStart(4, '0')}.webp`]), ...meta.slides.map(p => [meta.marks[p + 32], `slides/${p}.webp?v=4135f6e4`])].sort((a, b) => a[0] - b[0]).map(([k, file]) => ({ k, file, img: null, here: false, coming: null, not: 0 }));
+  const all = [...meta.rest.map(k => [k, `still-${String(k).padStart(4, '0')}.webp`]), ...meta.slides.map(p => [meta.marks[p + 32], `slides/${p}.webp?v=fe2c03d8`])].sort((a, b) => a[0] - b[0]).map(([k, file]) => ({ k, file, img: null, here: false, coming: null, not: 0 }));
   const old = document.createElement('canvas'), o = old.getContext('2d', { alpha: false }); let want = meta.marks[clamp(Math.round(page) + 32, 32, 705)], way = 1, shown = -1, began = 0, ms = 0, turned = -1e4, fx = .5, fy = .5, W = 0, H = 0, asked = 0, closed = false, busy = 0;
 
   const near = t => { let a = 0, b = all.length - 1; while (b - a > 1) { const m = a + b >> 1; if (all[m].k <= t) a = m; else b = m; } const i = t - all[a].k < all[b].k - t ? a : b; return shown >= 0 && Math.abs(all[shown].k - t) < Math.abs(all[i].k - t) * 1.25 ? shown : i; };      // between two pictures the one that is there stays a little longer: a hand that trembles changes nothing

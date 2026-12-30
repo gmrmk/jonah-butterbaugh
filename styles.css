@@ -1,12 +1,12 @@
 @font-face {
   font-family: Besley;
-  src: url('fonts/besley.woff2?v=4135f6e4') format('woff2');
+  src: url('fonts/besley.woff2?v=fe2c03d8') format('woff2');
   font-weight: 400 900;
   font-display: swap;
 }
 @font-face {
   font-family: Besley;
-  src: url('fonts/besley-italic.woff2?v=4135f6e4') format('woff2');
+  src: url('fonts/besley-italic.woff2?v=fe2c03d8') format('woff2');
   font-weight: 400 900;
   font-style: italic;
   font-display: swap;
@@ -138,6 +138,12 @@ strong {
   transition: opacity 0.3s;
 }
 .film.bare:not(.on) #poster {
+  opacity: 0;
+}
+.film #film {
+  transition: opacity 0.3s;
+}
+.film.bare.on:has(.spot.on) #film {
   opacity: 0;
 }
 .slides #film {
@@ -677,11 +683,11 @@ h2 {
   inset: 0;
   z-index: -1;
   border: 1px solid #0000;
-  border-image: url('img/paper-card.webp?v=4135f6e4') 250 290 300 250 fill / 125px 145px 150px 125px / 18px;
+  border-image: url('img/paper-card.webp?v=fe2c03d8') 250 290 300 250 fill / 125px 145px 150px 125px / 18px;
   background: #f9f8f0 content-box;
 }
 .lamp::after {
-  border-image-source: url('img/paper-lamp.webp?v=4135f6e4');
+  border-image-source: url('img/paper-lamp.webp?v=fe2c03d8');
   background: #f6deb0 linear-gradient(#fff2d3, #fff0cb 107px, #f6deb0 calc(100% - 132px), #e8d0a2 calc(100% - 72px), #d7bf93) content-box;
 }
 .slip::after,
@@ -692,15 +698,15 @@ h2 {
   border-image: none;
   --c: #f9f7ef;
   background:
-    url('img/paper-strip.webp?v=4135f6e4') 0 0 / 100% 100% no-repeat,
+    url('img/paper-strip.webp?v=fe2c03d8') 0 0 / 100% 100% no-repeat,
     linear-gradient(var(--c), var(--c)) 50% / 86% 83% no-repeat;
 }
 .job:nth-of-type(even) .verse::after {
-  background-image: url('img/paper-strip2.webp?v=4135f6e4'), linear-gradient(var(--c), var(--c));
+  background-image: url('img/paper-strip2.webp?v=fe2c03d8'), linear-gradient(var(--c), var(--c));
 }
 .slip.lamp::after {
   --c: #fee7bd;
-  background-image: url('img/paper-strip3.webp?v=4135f6e4'), linear-gradient(var(--c), var(--c));
+  background-image: url('img/paper-strip3.webp?v=fe2c03d8'), linear-gradient(var(--c), var(--c));
 }
 .hang {
   position: relative;
@@ -1356,7 +1362,7 @@ dd {
     --ml: 0.61;
   }
   #poster {
-    background-image: url('film/notebook-146fe106/poster.webp');
+    background-image: url('film/notebook-dd056e3c/poster.webp');
     background-size: calc(1600 * var(--f)) auto;
   }
   .job .card {
@@ -1835,7 +1841,7 @@ dd {
   width: 7.1em;
   aspect-ratio: 540 / 400;
   pointer-events: auto;
-  background: url('img/file.webp?v=4135f6e4') 0 0 / 200% 100% no-repeat;
+  background: url('img/file.webp?v=fe2c03d8') 0 0 / 200% 100% no-repeat;
   filter: drop-shadow(6px 10px 5px rgba(30, 14, 56, 0.38));
   transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
   -webkit-user-select: none;
@@ -1918,7 +1924,7 @@ dd {
   position: absolute;
   inset: -34px -36px;
   border: 1px solid #0000;
-  border-image: url('img/paper-file.webp?v=4135f6e4') 250 290 300 250 fill / 125px 145px 150px 125px round;
+  border-image: url('img/paper-file.webp?v=fe2c03d8') 250 290 300 250 fill / 125px 145px 150px 125px round;
   pointer-events: none;
 }
 
@@ -2042,7 +2048,7 @@ dd {
   height: 58px;
   margin: 2px;
   border-radius: 50%;
-  background: url('img/clues.webp?v=4135f6e4') calc(var(--x) * 100% / 7) calc(var(--y) * 100% / 6) / 800% 700%;
+  background: url('img/clues.webp?v=fe2c03d8') calc(var(--x) * 100% / 7) calc(var(--y) * 100% / 6) / 800% 700%;
   box-shadow:
     0 0 0 2.5px #c99a45,
     0 0 0 3.5px #6d4a14,
@@ -2071,7 +2077,7 @@ dd {
   right: -3px;
   top: -13px;
   border-radius: 0;
-  background: url('img/toy-pushpin.webp?v=4135f6e4') 50% 50% / 100% no-repeat;
+  background: url('img/toy-pushpin.webp?v=fe2c03d8') 50% 50% / 100% no-repeat;
   box-shadow: none;
 }
 .found.right .pin {
@@ -2509,8 +2515,9 @@ dd {
   }
 }
 @media print {
-  #clips {
-    display: none;
+  #clips,
+  #why {
+    display: none !important;
   }
 }
 
@@ -2907,7 +2914,7 @@ html:not(.film) :is(.air, .spot, .job, .work, .after, .tools)::after {
   top: -20px;
   height: 85px;
   z-index: -1;
-  background: url(img/torn.webp?v=4135f6e4) 0 0 / 800px 85px repeat-x;
+  background: url(img/torn.webp?v=fe2c03d8) 0 0 / 800px 85px repeat-x;
   pointer-events: none;
 }
 html:not(.film) :is(#same, #ring, #job2, #job4, #made2)::after {
@@ -3473,7 +3480,7 @@ html:not(.film) .job > .pic {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('img/key.webp?v=4135f6e4') calc(var(--x, 0) * 20%) calc(var(--y, 0) * 100% / 3) / 600% 400% no-repeat;
+  background: url('img/key.webp?v=fe2c03d8') calc(var(--x, 0) * 20%) calc(var(--y, 0) * 100% / 3) / 600% 400% no-repeat;
 }
 .windup.out {
   transform: none;

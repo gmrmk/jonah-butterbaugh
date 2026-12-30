@@ -295,7 +295,7 @@ export function musicBox(ctx) {
       return r[as]();
     };
     try {
-      const [list, bytes] = await Promise.all([get('toys.json?v=4135f6e4', 'json'), get('toys.mp3?v=4135f6e4', 'arrayBuffer')]),
+      const [list, bytes] = await Promise.all([get('toys.json?v=fe2c03d8', 'json'), get('toys.mp3?v=fe2c03d8', 'arrayBuffer')]),
         all = await new Promise((ok, no) => {
           ctx.decodeAudioData(bytes, ok, no)?.catch(no);
         });
