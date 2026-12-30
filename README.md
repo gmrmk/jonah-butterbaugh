@@ -29,6 +29,7 @@ It checks words, links, files and weights. It ends with "all rules hold", or wit
 - `styles.css`, `flat.css`: the look, and a plain layout for small or enlarged windows
 - `page.js`: scrolling, words, picture riddles
 - `film.js`: the film player (WebCodecs and WebGL 2)
+- `slides.js`: still pictures in the film's place, for computers that do not play it
 - `glass.js`: the looking glass
 - `clues.js`: the clues and the case file, with a log of what the page did by itself
 - `clip.js`: a paper clip that makes copies of itself, and a Stop that works

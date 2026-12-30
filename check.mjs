@@ -139,6 +139,14 @@ for (const shape of ['phone', 'notebook'])
         pieces = files.filter((f) => dirname(f) === normalize(dir) && f.endsWith('.mp4')),
         all = pieces.reduce((s, f) => s + size(f), 0);
       if (pieces.length !== m.files.length) bad(`${dir}: ${pieces.length} pieces, film.json knows ${m.files.length}`);
+      if (!set)
+        for (const f of [
+          ...(m.slides || []).map((p) => `${dir}/slides/${p}.webp`),
+          ...(m.rest || []).map((k) => `${dir}/still-${String(k).padStart(4, '0')}.webp`),
+        ]) {
+          if (!existsSync(at(f))) bad(`missing file: ${f}`);
+          else if (size(f) > 460e3) bad(`${f}: too heavy for a still picture`);
+        }
       m.files.forEach((n, i) => {
         const f = `${dir}/${typeof n === 'number' ? i + '.mp4' : n.name || n}`;
         if (typeof n === 'number' && size(f) !== n) bad(`${f}: not the size that film.json says`);

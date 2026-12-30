@@ -2,7 +2,7 @@
 //   press(clip, { says, calm, byhand })      page.js fetches this file when somebody presses the clip (a button), and calls this. says: the quiet place for screen readers. calm: less motion was asked for. byhand: pressed with a finger or a mouse, so the ring that shows where the keyboard is would only disturb
 // Everything hangs on one number, s: so many seconds of the story have gone by. Where every clip is follows from s alone. So Stop means that s stands still, in the same frame,
 // and the way back means that s runs backwards: the copies go home exactly the way they came, the newest first, until one clip holds the sheet again.
-const { nextFrame } = await import(self.__player || './film.js?v=b9f871d0').catch(() => ({ nextFrame: (f) => requestAnimationFrame(f) })); // __player: the address of the player, if the first one was lost
+const { nextFrame } = await import(self.__player || './film.js?v=4135f6e4').catch(() => ({ nextFrame: (f) => requestAnimationFrame(f) })); // __player: the address of the player, if the first one was lost
 // NOTHING HERE MAY FLASH (WCAG 2.3.1), and two hundred thin wires in the air would. So a wire that moves is wide and faint, as on a photo; a clip turns first, then slides to its place along its own length; its shadow comes last; only the first four tremble; on the way home nobody stirs before their turn
 const LIMIT = 256; // it cannot make more than that, whatever happens
 const AT = [0.5, 1.3, 2, 2.65, 3.25, 3.85, 4.5, 5.3],
