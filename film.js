@@ -1,12 +1,12 @@
 // A film that the reader's thumb moves: forwards, backwards, at any speed, to any moment. The pictures between two frames are made here.
-//   import { film, nextFrame } from './film.js?v=fe2c03d8';
+//   import { film, nextFrame } from './film.js?v=1f11890c';
 //   const f = await film(canvas, 'film/phone-35c973b5/', { max: 3e6, onready });   // null when this browser cannot do it, has no graphics chip or gets no film: keep your still pictures, and take a fresh canvas if you try again
 //   f.at(t)          t = frame number, 57.25 is a quarter of the way to frame 58. Draws the best picture there is now, returns how far off it is (0 = exact)
 //   f.want(t, dir)   where the reader will be next, to load and decode ahead. f.focus(x, y): the point (0..1) that stays in view in a canvas of another shape
 //   f.settle(t)      promise: the exact picture for t is on the screen, with its sharp still if it has one. f.frames: how many. f.close(): give everything back. f.close(true): the graphics memory of the canvas too, for a canvas that is not used again
 //   f.redraw()       the same moment once more, for a page that wants to read the canvas right now. f.marks, f.whole: lists of numbers that came with the film, or null
 //   nextFrame(fn)    use it in place of requestAnimationFrame: Safari halves that one inside other pages
-// Options: max = most pixels to draw, at = the picture to begin with (a page that opens in the middle), onready = the first picture is on the screen, av1 = the folder has a lighter copy of the film in av1/ (taken where a chip or a computer can play it), wide = stronger colours on screens that have them.
+// Options: max = most pixels to draw, at = the picture to begin with (a page that opens in the middle), onready = the first picture is on the screen, ease = a slow chip may draw fewer pixels while the film moves, av1 = the folder has a lighter copy of the film in av1/ (taken where a chip or a computer can play it), wide = stronger colours on screens that have them.
 // Every video picture holds a frame and, below it, how everything in it moves until the next one: the two can never get out of step. When t stands still and f.at(t) has returned 0, nothing runs any more: no frames, no decoding, no timers.
 
 const VERT = `#version 300 es
@@ -226,7 +226,7 @@ const often = 250,
   },
   never = (e) => e >= 400 && e < 500 && ![408, 425, 429].includes(e); // 8 seconds of silence, counted only while the page is seen and awake. never: asking again won't help
 
-async function play(canvas, root, main, { at: begin = 0, max = 3e6, onready, wide = false, pictures }, used) {
+async function play(canvas, root, main, { at: begin = 0, max = 3e6, onready, wide = false, pictures, ease = false }, used) {
   const start0 = new AbortController(),
     early = begin < 1 ? fetch(new URL('0.mp4', root), { signal: start0.signal }) : Promise.reject('elsewhere'),
     no = () => {
@@ -920,12 +920,53 @@ async function play(canvas, root, main, { at: begin = 0, max = 3e6, onready, wid
       });
     }
   };
+  let quick = 1,
+    before = 1,
+    trial = 0,
+    asked = 0,
+    beat = 16,
+    beats = 0,
+    risen = false,
+    runs = 0; // quick: share of the pixels that a slow chip draws while the film moves. runs: the timer that ends when it stands
+  const share = (q) => {
+    before = quick;
+    quick = q;
+    beats = 0;
+    if (runs) measure();
+  };
+  function pulse() {
+    // how fast the page asks for one picture after the other, also for the same one: slow hands are not a slow chip
+    const now = performance.now(),
+      gap = now - asked;
+    asked = now;
+    if (!ease || gap > 250) return;
+    beat += (gap - beat) * 0.08;
+    if (++beats < 46) return;
+    if (trial) {
+      const slow = beat > trial * 0.85;
+      trial = 0;
+      beats = 0;
+      if (slow) {
+        share(before);
+        ease = false;
+      }
+    } // 45 in a row slower than 37 a second: does it go faster with fewer pixels? If not (a computer that saves power), it stays as it was
+    else if (beat > 27 && quick > 0.35) {
+      trial = beat;
+      share(quick * 0.64);
+      if (risen) risen = null;
+    } else if (quick < 1 && beat < 21 && beats > 240 && risen !== null) {
+      share(Math.min(1, quick / 0.64));
+      risen = true;
+    } // four good seconds: the computer was only busy for a while, the pixels come back. A step that was too much is not tried again
+  }
   function measure() {
     // drawing buffer: css size x device pixels, never more than max
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    const q = Math.min(devicePixelRatio || 1, Math.sqrt(max / (w * h))),
+    const full = Math.min(devicePixelRatio || 1, Math.sqrt(max / (w * h))),
+      q = runs ? Math.max(full * Math.sqrt(quick), Math.min(full, Math.sqrt(Math.min(7.8e5 / (w * h), 0.5)))) : full,
       cw = Math.round(w * q),
       ch = Math.round(h * q);
     if (cw !== canvas.width || ch !== canvas.height) {
@@ -1079,6 +1120,15 @@ async function play(canvas, root, main, { at: begin = 0, max = 3e6, onready, wid
     speed = dt < 100 && t !== want && Math.abs(t - want) < 40 ? speed * 0.5 + (0.5 * (t - want)) / Math.max(dt, 4) : 0;
     moved = now;
     if (t !== want) {
+      if (quick < 1) {
+        const first_ = !runs;
+        clearTimeout(runs);
+        runs = setTimeout(() => {
+          runs = 0;
+          if (!closed) measure();
+        }, 160);
+        if (first_) measure();
+      }
       const from = big.at();
       want = t;
       stood = now;
@@ -1136,6 +1186,7 @@ async function play(canvas, root, main, { at: begin = 0, max = 3e6, onready, wid
     whole: meta.whole || null,
     rest: [...stills.keys()],
     at(t) {
+      pulse();
       go(t);
       return draw();
     },
@@ -1177,6 +1228,7 @@ async function play(canvas, root, main, { at: begin = 0, max = 3e6, onready, wid
     close(gone) {
       closed = true;
       answer();
+      clearTimeout(runs);
       clearTimeout(sharp.timer);
       clearTimeout(calm);
       watch.disconnect();
@@ -1198,6 +1250,9 @@ async function play(canvas, root, main, { at: begin = 0, max = 3e6, onready, wid
         still: sharp.fade,
         codec: meta.codec.slice(0, 4),
         blurred: on === small,
+        quick,
+        beat: Math.round(beat * 10) / 10,
+        loading: tracks.some((t) => t.files.some((f) => f.stop)),
       };
     },
   };

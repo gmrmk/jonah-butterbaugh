@@ -29,13 +29,13 @@ It checks words, links, files and weights. It ends with "all rules hold", or wit
 - `styles.css`, `flat.css`: the look, and a plain layout for small or enlarged windows
 - `page.js`: scrolling, words, picture riddles
 - `film.js`: the film player (WebCodecs and WebGL 2)
-- `slides.js`: still pictures in the film's place, for computers that do not play it
+- `slides.js`: still pictures in the film's place, for computers that do not play it and for phones that ask for less motion or cannot play it
 - `glass.js`: the looking glass
 - `clues.js`: the clues and the case file, with a log of what the page did by itself
 - `clip.js`: a paper clip that makes copies of itself, and a Stop that works
 - `key.js`, `music.js`: the key that turns the sound on and off, and the sounds
 - `toys.mp3`, `toys.json`: the voices of the toys. `hush.mp4`: a silent film that lets an iPhone play sound
-- `film/`: the film in short pieces (H.264), and its still pictures
+- `film/`: the film in short pieces (H.264), and its still pictures. There are three sizes: one for phones, one for computers (1920 x 1080), and one for computers with a large or very sharp screen (2560 x 1440)
 - `near/`, `things-*.json`: close-ups for the looking glass, and where each toy is
 
 ## Credits

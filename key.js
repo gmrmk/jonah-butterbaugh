@@ -1,8 +1,8 @@
 // The key in the left edge of the screen turns the sound on, and off again. That is all it does: nothing here moves the page. The reader scrolls, and the toys make their sounds as their pictures pass.
 //   const k = soundKey(key, page)      key: the button with the wind-up key        page: what page.js lends: says (for screen readers), last (the last picture), end() (the last place of the page)
 //   k.at(x)                            the film shows picture x                    k.found(name, i, all)      a thing of a verse was found
-const { nextFrame } = await import(self.__player || './film.js?v=fe2c03d8'),
-  { musicBox } = await import('./music.js?v=fe2c03d8' + (/\?\d+$/.exec(import.meta.url)?.[0] || '')); // page.js asks for this file again under a new address when it was lost (Safari remembers a failure), and music.js has to follow that. __player: the address of the player, if that was lost
+const { nextFrame } = await import(self.__player || './film.js?v=1f11890c'),
+  { musicBox } = await import('./music.js?v=1f11890c' + (/\?\d+$/.exec(import.meta.url)?.[0] || '')); // page.js asks for this file again under a new address when it was lost (Safari remembers a failure), and music.js has to follow that. __player: the address of the player, if that was lost
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   $$ = (s, e = document) => [...e.querySelectorAll(s)],
@@ -182,7 +182,7 @@ export function soundKey(key, page) {
   let helper = null,
     lost = false,
     rest = false;
-  const silent = APPLE ? [new URL('hush.mp4?v=fe2c03d8', import.meta.url).href] : []; // it comes out of the pocket, for Safari plays a film from a server only if that hands it out in pieces; the server is the second way
+  const silent = APPLE ? [new URL('hush.mp4?v=1f11890c', import.meta.url).href] : []; // it comes out of the pocket, for Safari plays a film from a server only if that hands it out in pieces; the server is the second way
   if (APPLE)
     fetch(silent[0])
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
@@ -432,7 +432,7 @@ export function soundKey(key, page) {
   }); // who leaves the page on an iPhone finds the sound off: it would take the sound from whatever the reader has put on meanwhile
   const picture = new Image(),
     paint = (n = 0) => {
-      picture.src = 'img/key.webp?v=fe2c03d8' + (n ? '#' + n : '');
+      picture.src = 'img/key.webp?v=1f11890c' + (n ? '#' + n : '');
       picture.decode().then(
         () => {
           key.hidden = false;

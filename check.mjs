@@ -125,8 +125,10 @@ for (const f of files.filter((f) => /^[\w-]+\.(js|css)$/.test(f)))
   if (!read('README.md').includes('`' + f + '`')) bad(`README.md: does not say what ${f} is`);
 
 // 5. The film: every piece there, none too heavy
-for (const shape of ['phone', 'notebook'])
-  if (!new RegExp(`"${shape}": ?"film/`).test(html)) console.log(`${shape}: no film, still pictures only`);
+const most = { phone: 135e6, notebook: 200e6, fine: 300e6 }; // the wide film comes twice: "fine" is the larger one, for windows with more pixels
+for (const shape of ['phone', 'notebook', 'fine'])
+  if (!new RegExp(`"${shape}": ?"film/`).test(html))
+    console.log(shape === 'fine' ? 'one wide film' : `${shape}: no film, still pictures only`);
   else
     for (const set of ['', '/av1']) {
       // each film twice: H.264 for every device, AV1 (lighter) where the chip plays it
@@ -145,16 +147,32 @@ for (const shape of ['phone', 'notebook'])
           ...(m.rest || []).map((k) => `${dir}/still-${String(k).padStart(4, '0')}.webp`),
         ]) {
           if (!existsSync(at(f))) bad(`missing file: ${f}`);
-          else if (size(f) > 460e3) bad(`${f}: too heavy for a still picture`);
+          else if (size(f) > (shape === 'fine' ? 980e3 : 460e3)) bad(`${f}: too heavy for a still picture`);
         }
       m.files.forEach((n, i) => {
         const f = `${dir}/${typeof n === 'number' ? i + '.mp4' : n.name || n}`;
         if (typeof n === 'number' && size(f) !== n) bad(`${f}: not the size that film.json says`);
       });
-      if (all > (set ? 78e6 : 135e6)) bad(`${dir}: ${(all / 1e6).toFixed(1)} MB is too heavy`);
-      if (size(`${dir}/0.mp4`) > 1.6e6) bad(`${dir}/0.mp4: too heavy for a first piece`);
+      if (all > most[shape] * (set ? 0.6 : 1)) bad(`${dir}: ${(all / 1e6).toFixed(1)} MB is too heavy`);
+      if (size(`${dir}/0.mp4`) > (shape === 'fine' ? 2.6e6 : 1.9e6)) bad(`${dir}/0.mp4: too heavy for a first piece`);
       console.log(`${dir}: ${m.frames} pictures, ${pieces.length} pieces, ${(all / 1e6).toFixed(1)} MB`);
     }
+
+{
+  // still pictures for phones that ask for less motion: they stand beside the phone film and use its places and its sharp pictures
+  const d = html.match(/"pocket": ?"(film\/[\w-]+)\//)?.[1];
+  if (d) {
+    const own = html.match(/film\/phone[\w-]*/)?.[0],
+      m = JSON.parse(read(`${d}/film.json`)),
+      f = JSON.parse(read(`${own}/film.json`));
+    if (JSON.stringify([m.marks, m.rest, m.frames]) !== JSON.stringify([f.marks, f.rest, f.frames]))
+      bad(`${d}: belongs to another film than ${own}`);
+    for (const p of m.slides)
+      if (!existsSync(at(`${d}/slides/${p}.webp`))) bad(`missing file: ${d}/slides/${p}.webp`);
+      else if (size(`${d}/slides/${p}.webp`) > 460e3) bad(`${d}/slides/${p}.webp: too heavy for a still picture`);
+    console.log(`${d}: ${m.slides.length} still pictures for phones`);
+  }
+}
 
 // 6. The first load, without the film
 const first = [

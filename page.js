@@ -1,5 +1,5 @@
 // The page: the reader's thumb moves the film, words stand where the film has quiet paper, and a looking glass finds what the verses name.
-import { film, nextFrame as requestAnimationFrame } from './film.js?v=fe2c03d8';
+import { film, nextFrame as requestAnimationFrame } from './film.js?v=1f11890c';
 // a picture that got lost in a dead spot is asked for again. Until it is there its place stays empty, without the torn frame of the browser
 addEventListener(
   'error',
@@ -57,6 +57,32 @@ let forced = false,
   roomy = false,
   sort = mode();
 const flat = () => forced || (root.classList.contains('film') ? smallQ : flatQ).matches; // flat: words on plain paper, pictures between them (flat.css)
+// Wide windows have two films with the same moments: the larger one is for computers whose window has the pixels for it, unless the line or the machine is small
+const wire = navigator.connection,
+  usual = FILM.notebook;
+let fine =
+  !!FILM.fine &&
+  innerWidth * devicePixelRatio > 2050 &&
+  matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  !(
+    wire?.saveData ||
+    wire?.downlink < 1.3 ||
+    /2g|3g/.test(wire?.effectiveType) ||
+    navigator.deviceMemory < 8 ||
+    (!navigator.deviceMemory && matchMedia('(any-pointer: coarse)').matches)
+  );
+if (fine) FILM.notebook = FILM.fine;
+const able = async () => {
+  try {
+    const video = { contentType: 'video/mp4; codecs="avc1.640033"', width: 2560, height: 1632, bitrate: 2e7, framerate: 60 };
+    return (
+      (await VideoDecoder.isConfigSupported({ codec: 'avc1.640033', codedWidth: video.width, codedHeight: video.height })).supported &&
+      (await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video }))?.smooth !== false
+    );
+  } catch {
+    return false;
+  }
+}; // a machine that cannot play the larger film with ease gets the usual one
 const idle = (f) => (self.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300)),
   shape = () => (wideQ.matches ? 'notebook' : 'phone');
 let canvas = $('#film');
@@ -391,8 +417,9 @@ function words(shown) {
     root.style.setProperty('--tone', c);
   } // the bars of the browser, and what lies behind the film, belong to the picture
   for (const s of spots) {
-    const on = (shown >= s.a && shown <= s.b) || s === lit,
-      past = shown > s.b && s !== lit;
+    const b = s.b - (G.wide && s.el.id === 'same'),
+      on = (shown >= s.a && shown <= b) || s === lit,
+      past = shown > b && s !== lit;
     if (on !== s.on || past !== s.past) {
       s.on = on;
       s.past = past;
@@ -783,7 +810,7 @@ function source(px, py) {
   return i ? { el: i, ...pane(i) } : null;
 }
 const getGlass = () =>
-  (making ||= import('./glass.js?v=fe2c03d8')
+  (making ||= import('./glass.js?v=1f11890c')
     .then((m) =>
       m.lookingGlass({
         source,
@@ -804,7 +831,7 @@ const getGlass = () =>
 const lists = {},
   getData = () => {
     const s = shape();
-    return (lists[s] ||= fetch(`things-${s}.json?v=fe2c03d8`)
+    return (lists[s] ||= fetch(`things-${s}.json?v=1f11890c`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .catch(() => {
         delete lists[s];
@@ -1005,7 +1032,7 @@ addEventListener('clip', ({ detail: { n, by } }) => jot('clip', { n, by: by === 
 // what the looking glass finds is a clue about Jonah: the tag that says it, and the case file it goes into (clues.js)
 let clues = null;
 const getClues = (n = 0) =>
-  import('./clues.js?v=fe2c03d8' + (n ? '?' + n : '')).then(
+  import('./clues.js?v=1f11890c' + (n ? '?' + n : '')).then(
     (m) => {
       clues = m.caseFile({
         glass: () => glass,
@@ -1067,7 +1094,7 @@ for (const n of ['card', 'lamp', 'strip', 'strip2', 'strip3']) {
       lost = true;
       if (k < 40) setTimeout(ask, Math.min(15000, 1500 * k), k + 1);
     };
-    i.src = `img/paper-${n}.webp?v=fe2c03d8`;
+    i.src = `img/paper-${n}.webp?v=1f11890c`;
     if (!i.complete && performance.getEntriesByName(i.src).length) lost = true;
   };
   ask(1);
@@ -1325,7 +1352,7 @@ for (const l of $$('.lies')) {
   let got = null,
     tries = 0;
   const get = () =>
-    (got ||= import('./clip.js?v=fe2c03d8' + (tries ? '?' + tries : '')).catch(() => {
+    (got ||= import('./clip.js?v=1f11890c' + (tries ? '?' + tries : '')).catch(() => {
       got = null;
       tries++;
     }));
@@ -1361,7 +1388,7 @@ const getBrush = () =>
       brush = null;
       no();
     };
-    i.src = 'img/silk.webp?v=fe2c03d8';
+    i.src = 'img/silk.webp?v=1f11890c';
   }));
 async function draw(host, P, [left, top, w, h], { thick = 3.1, ms, shade = 1, quick = stillQ.matches, cls = 'thread' } = {}) {
   // P: points of the way in css pixels of a canvas that lies at left, top in the host
@@ -1499,7 +1526,7 @@ async function reward(v) {
     put = (x, y, a, s = 1) => {
       bee.style.transform = `translate(${x - 42}px, ${y - 42}px) rotate(${a}deg) scale(${s})`;
     };
-  bee.src = 'img/toy-bee.webp?v=fe2c03d8';
+  bee.src = 'img/toy-bee.webp?v=1f11890c';
   bee.alt = '';
   bee.className = 'bee';
   put(-300, h + 400, 0);
@@ -1540,14 +1567,14 @@ async function gravity() {
   says.textContent = 'Found everything. For a moment the toys fall down, then they float again.';
   if (stillQ.matches) return;
   const names = [
-      'img/toy-button.webp?v=fe2c03d8',
-      'img/toy-ladybird.webp?v=fe2c03d8',
-      'img/toy-daisy.webp?v=fe2c03d8',
-      'img/toy-snail.webp?v=fe2c03d8',
-      'img/toy-pushpin.webp?v=fe2c03d8',
-      'img/toy-button.webp?v=fe2c03d8',
-      'img/toy-bee.webp?v=fe2c03d8',
-      'img/toy-paper-clip.webp?v=fe2c03d8',
+      'img/toy-button.webp?v=1f11890c',
+      'img/toy-ladybird.webp?v=1f11890c',
+      'img/toy-daisy.webp?v=1f11890c',
+      'img/toy-snail.webp?v=1f11890c',
+      'img/toy-pushpin.webp?v=1f11890c',
+      'img/toy-button.webp?v=1f11890c',
+      'img/toy-bee.webp?v=1f11890c',
+      'img/toy-paper-clip.webp?v=1f11890c',
     ],
     box = document.createElement('div');
   box.className = 'rain';
@@ -1776,7 +1803,7 @@ const listen = () => {
   if (!F) music?.at(goal());
 };
 const getKey = (n = 0) =>
-  import('./key.js?v=fe2c03d8' + (n ? '?' + n : '')).catch((e) =>
+  import('./key.js?v=1f11890c' + (n ? '?' + n : '')).catch((e) =>
     n < 20 ? sleep(Math.min(30000, 3000 * 1.8 ** n)).then(() => getKey(n + 1)) : Promise.reject(e),
   ); // one lost request must not cost the key for the whole visit. Safari remembers a file that did not come, so every new try has an address of its own
 idle(() =>
@@ -1933,13 +1960,20 @@ const retry = () => {
   stuck = false;
   begin(false, true);
 };
-// A computer that does not play the film, or does not have it yet, shows still pictures in its place: the same window and the same words, behind them one picture that softly turns into the next
+// A computer that does not play the film, or does not have it yet, and a phone that asks for less motion or cannot play it, show still pictures in its place: the same window and the same words, behind them one picture that softly turns into the next
 async function stand(c, kind, ahead) {
   const o = c.cloneNode();
   c.after(o);
   c.style.visibility = 'hidden';
-  const s = await import('./slides.js?v=fe2c03d8')
-    .then((m) => m.slides(o, FILM[kind], { ahead, page: goal() }))
+  const s = await import('./slides.js?v=1f11890c')
+    .then((m) =>
+      m.slides(o, kind === 'phone' ? FILM.pocket : FILM[kind], {
+        ahead,
+        page: goal(),
+        max: kind === 'notebook' ? 8.4e6 : 3e6,
+        halts: FILM[kind],
+      }),
+    )
     .catch((e) => {
       console.warn('slides:', e);
       return null;
@@ -1983,11 +2017,50 @@ async function relieve(f, c, id, kind) {
   late = 0;
   wake();
 }
+// The larger film on a line that is too slow for it (not every browser tells beforehand): it loads for six seconds and longer and has not brought ten megabytes in six seconds. As soon as the hand rests the smaller one is fetched instead; until it is here the still picture of this place stands there
+async function lighten(f, id, since) {
+  for (let had = 0, last = performance.now(), there = false; ;) {
+    // six seconds of unbroken loading in a tab that is looked at; a line that brings nothing at all is not slow but gone, then the pictures that are here stay
+    await sleep(500);
+    const s = f.state,
+      n = performance.now(),
+      got = s.megabytes - had,
+      slept = n - last > 3000;
+    last = n;
+    if (id !== turn || s.megabytes > 60) return;
+    if (document.hidden || !s.loading || slept) {
+      since = n;
+      had = s.megabytes;
+      continue;
+    }
+    if (n - since < 6000 || got < 1) continue;
+    if (got > (n - since) / 600) return;
+    if (!busy && !hunt && !glass?.out && !arriving && n - moved > 900) {
+      if (!there) {
+        there = true;
+        await import('./slides.js?v=1f11890c')
+          .then((m) => m.slides(document.createElement('canvas'), usual, { ahead: 0, page: goal(), halts: usual }))
+          .then(
+            (s) => s?.close(),
+            () => {},
+          );
+        last = performance.now();
+        continue;
+      } // the still picture of this place is fetched beforehand, so that it stands there at once
+      fine = false;
+      FILM.notebook = usual;
+      running = false;
+      late = 0;
+      leave();
+      return begin(false, true);
+    }
+  }
+}
 async function begin(first, later) {
   const id = ++turn,
     room = !!FILM[shape()] && !forced && !smallQ.matches,
     plays = room && !!(first ? can : !stuck && !unwished() && self.VideoDecoder && self.WebGL2RenderingContext),
-    wide = room && wideQ.matches;
+    wide = room && (wideQ.matches || (!plays && !stuck && !!FILM.pocket && !navigator.connection?.saveData));
   if (used) {
     F?.close(true);
     F = null;
@@ -2022,6 +2095,10 @@ async function begin(first, later) {
   if (!first) $('#poster').style.transition = 'none';
   stay(() => now(wide || (plays && !later), !plays || !!later));
   if (!wide && !plays) return;
+  if (!first && wide && goal() > 56) {
+    root.classList.add('bare');
+    words(goal());
+  }
   if (!loose) {
     loose = true;
     $$('.spot').forEach(loosen);
@@ -2053,8 +2130,15 @@ async function begin(first, later) {
       resting = setTimeout(company, 1000);
     };
   if (kept[kind]) marks = kept[kind];
+  let own = canvas;
   const t0 = performance.now(),
-    call = async (c) => {
+    fresh = () => {
+      const d = own.cloneNode();
+      own.replaceWith(d);
+      if (canvas === own) canvas = d;
+      own = d;
+    },
+    call = async () => {
       if (!kept[kind] && goal() > 60)
         try {
           const { marks: m, inner } = await (await fetch(FILM[kind] + 'film.json')).json();
@@ -2063,16 +2147,33 @@ async function begin(first, later) {
             kept[kind] = marks = m;
           }
         } catch {}
-      return id === turn
-        ? film(c, FILM[kind], { max: 3e6, av1: LIGHT.includes(kind), at: kept[kind] ? Math.floor(real(goal())) : 0 })
-        : null;
+      const wide = kind === 'notebook',
+        big = wide && fine && (await able());
+      if (id !== turn) return null;
+      const s0 = performance.now(),
+        f = await film(own, wide && !big ? usual : FILM[kind], {
+          max: big ? 5.2e6 : 3e6,
+          pictures: big ? 18 : 0,
+          ease: wide,
+          av1: LIGHT.includes(kind),
+          at: kept[kind] ? Math.floor(real(goal())) : 0,
+        }).catch((e) => {
+          if (!big) throw e;
+        });
+      if (f && big) lighten(f, id, s0);
+      if (f || !big) return f;
+      fine = false;
+      FILM.notebook = usual;
+      if (id !== turn) return null;
+      fresh();
+      return call();
     },
-    ask = (c) =>
-      call(c).catch((e) => {
+    ask = () =>
+      call().catch((e) => {
         console.warn('film:', e);
         return null;
       }),
-    coming = plays ? ask(canvas) : Promise.resolve(null),
+    coming = plays ? ask() : Promise.resolve(null),
     tired = async () => {
       for (;;) {
         const far = goal(),
@@ -2085,10 +2186,11 @@ async function begin(first, later) {
         await sleep(120);
       }
     };
+  let gone = false;
+  coming.then((f) => (gone = plays && !f));
   let f = later || !plays ? null : await Promise.race([coming, tired()]);
-  if (!f && id === turn && wide) {
-    let c = canvas;
-    const w = await stand(c, kind, plays ? 2 : 6);
+  if (!f && id === turn && (wide || (gone && !later && FILM.pocket && !navigator.connection?.saveData))) {
+    const w = await stand(own, kind, plays ? 2 : 6);
     if (id !== turn) {
       w?.s.close();
       coming.then((f) => f?.close(true));
@@ -2096,24 +2198,24 @@ async function begin(first, later) {
     }
     if (w) {
       canvas = w.o;
+      if (!first) canvas.style.transition = 'none';
       root.classList.add('slides');
       root.classList.remove('bare');
       enter(w.s);
-      for (f = await coming; ; f = await ask(c)) {
+      for (f = await coming; ; f = await ask()) {
         // a film that did not come is asked for again, three times, while the still pictures go on
         if (id !== turn) return f?.close(true);
-        if (f) return relieve(f, c, id, kind);
+        if (f) return relieve(f, own, id, kind);
         if (plays) stuck = true;
         why(false);
         if (!plays || performance.now() - t0 < 7000 || tries++ > 2) return;
         do await sleep(20000);
         while (document.hidden && id === turn);
         if (id !== turn) return;
-        const d = c.cloneNode();
-        c.replaceWith(d);
-        c = d;
+        fresh();
       }
     }
+    own.style.visibility = '';
   }
   if (!f && id === turn) {
     if (!later && scrollY < tall() / 2) {

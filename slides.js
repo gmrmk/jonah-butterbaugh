@@ -2,14 +2,17 @@
 // It answers to the same calls as film.js, and its places are the numbers of the film's pictures: the page does not have to know which of the two it has.
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-export async function slides(canvas, root, { ahead = 6, page = 0, max = 3e6 } = {}) {
+export async function slides(canvas, root, { ahead = 6, page = 0, max = 3e6, halts = root } = {}) {
   const meta = await fetch(root + 'film.json').then(r => r.ok ? r.json() : null), c = canvas.getContext('2d', { alpha: false }); if (!c || !meta?.slides) return null;
-  const all = [...meta.rest.map(k => [k, `still-${String(k).padStart(4, '0')}.webp`]), ...meta.slides.map(p => [meta.marks[p + 32], `slides/${p}.webp?v=fe2c03d8`])].sort((a, b) => a[0] - b[0]).map(([k, file]) => ({ k, file, img: null, here: false, coming: null, not: 0 }));
+  const all = [...meta.rest.map(k => [k, `${halts}still-${String(k).padStart(4, '0')}.webp`]), ...meta.slides.map(p => [meta.marks[p + 32], `${root}slides/${p}.webp?v=1f11890c`])].sort((a, b) => a[0] - b[0]).map(([k, file]) => ({ k, file, img: null, here: false, coming: null, not: 0 }));
   const old = document.createElement('canvas'), o = old.getContext('2d', { alpha: false }); let want = meta.marks[clamp(Math.round(page) + 32, 32, 705)], way = 1, shown = -1, began = 0, ms = 0, turned = -1e4, fx = .5, fy = .5, W = 0, H = 0, asked = 0, closed = false, busy = 0;
 
   const near = t => { let a = 0, b = all.length - 1; while (b - a > 1) { const m = a + b >> 1; if (all[m].k <= t) a = m; else b = m; } const i = t - all[a].k < all[b].k - t ? a : b; return shown >= 0 && Math.abs(all[shown].k - t) < Math.abs(all[i].k - t) * 1.25 ? shown : i; };      // between two pictures the one that is there stays a little longer: a hand that trembles changes nothing
-  const get = i => { const s = all[i]; return s.coming ||= new Promise(done => { busy++; const img = s.img = new Image(), end = ok => { busy--; s.here = ok; if (!ok) { s.coming = null; s.not = performance.now() + 2500; } done(ok); if (!closed) { load(); soon(); } }; img.onload = () => (img.decode?.() ?? Promise.resolve()).then(() => end(true), () => end(true)); img.onerror = () => end(false); img.src = root + s.file; }); };
-  const load = () => { const i = near(want), now = performance.now(); for (const n of [0, 1, -1, ...Array.from({ length: ahead }, (_, n) => n + 2)]) { const s = all[i + n * way]; if (busy > 2) return; if (s && !s.coming && s.not < now) get(i + n * way); } };
+  const get = i => { const s = all[i]; return s.coming ||= new Promise(done => { busy++; const img = s.img = new Image(), end = ok => { busy--; s.here = ok; if (!ok) { s.coming = null; s.not = performance.now() + 2500; } done(ok); if (!closed) { load(); soon(); } }; img.onload = () => (img.decode?.() ?? Promise.resolve()).then(() => end(true), () => end(true)); img.onerror = () => end(false); img.src = s.file; }); };
+  const load = () => {
+    const i = near(want), now = performance.now(); all.forEach((s, j) => { if (s.here && j !== shown && Math.abs(j - i) > ahead + 3) { s.here = false; s.img = s.coming = null; } });      // far away: given back, a hundred large pictures are too much for a small memory
+    for (const n of [0, 1, -1, ...Array.from({ length: ahead }, (_, n) => n + 2)]) { const s = all[i + n * way]; if (busy > 2) return; if (s && !s.coming && s.not < now) get(i + n * way); }
+  };
 
   const size = () => { const d = Math.min(self.devicePixelRatio || 1, Math.sqrt(max / Math.max(1, canvas.clientWidth * canvas.clientHeight))), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d); if (!w || !h || w === W && h === H) return; W = w; H = h; ms = 0; canvas.width = old.width = w; canvas.height = old.height = h; c.imageSmoothingQuality = 'high'; };
   function draw() {
